@@ -1,4 +1,4 @@
-
+﻿
 apiVersion: apps/v1
 kind: Deployment
 metadata:
@@ -55,7 +55,7 @@ spec:
           resources:
             requests:
               cpu: 100m
-              memory: 128Mi
+              memory: 256Mi
             limits:
               cpu: 500m
               memory: 512Mi
@@ -71,4 +71,3 @@ spec:
       volumes:
         - name: tmp
           emptyDir: {}
-

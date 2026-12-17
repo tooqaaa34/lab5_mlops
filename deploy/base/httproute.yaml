@@ -1,7 +1,7 @@
-apiVersion: gateway.networking.k8s.io/v1
+﻿apiVersion: gateway.networking.k8s.io/v1
 kind: HTTPRoute
 metadata:
-  name: churn-route
+  name: churn-api
   namespace: churn
 spec:
   parentRefs:
@@ -14,5 +14,3 @@ spec:
       backendRefs:
         - name: churn-api
           port: 80
-
-

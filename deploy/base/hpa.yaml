@@ -1,4 +1,4 @@
-apiVersion: autoscaling/v2
+﻿apiVersion: autoscaling/v2
 kind: HorizontalPodAutoscaler
 metadata:
   name: churn-api
@@ -9,7 +9,7 @@ spec:
     kind: Deployment
     name: churn-api
   minReplicas: 2
-  maxReplicas: 5
+  maxReplicas: 6
   metrics:
     - type: Resource
       resource:
@@ -17,4 +17,3 @@ spec:
         target:
           type: Utilization
           averageUtilization: 60
-
