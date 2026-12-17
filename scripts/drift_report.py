@@ -1,7 +1,8 @@
-﻿import pandas as pd
+﻿from pathlib import Path
+
+import pandas as pd
 from evidently import Report
 from evidently.presets import DataDriftPreset
-from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 reference = pd.read_csv(ROOT / "data" / "churn_v1.csv")
