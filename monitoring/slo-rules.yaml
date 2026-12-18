@@ -1,0 +1,39 @@
+﻿apiVersion: monitoring.coreos.com/v1
+kind: PrometheusRule
+metadata:
+  name: churn-api-slo
+  namespace: monitoring
+  labels:
+    release: monitoring
+spec:
+  groups:
+    - name: churn-api-slo
+      rules:
+        - alert: ChurnAPIHighErrorRate
+          expr: |
+            (
+              sum(rate(http_requests_total{status=~"5.."}[5m]))
+              or vector(0)
+            )
+            /
+            clamp_min(sum(rate(http_requests_total[5m])), 1)
+            > 0.01
+          for: 2m
+          labels:
+            severity: warning
+          annotations:
+            summary: Churn API error rate exceeds 1%
+            description: More than 1% of requests are failing with 5xx responses.
+
+        - alert: ChurnAPIHighP95Latency
+          expr: |
+            histogram_quantile(
+              0.95,
+              sum by (le) (rate(http_request_duration_seconds_bucket{path="/predict"}[5m]))
+            ) > 0.3
+          for: 5m
+          labels:
+            severity: warning
+          annotations:
+            summary: Churn API p95 latency exceeds 300ms
+            description: The 5-minute p95 prediction latency is above 300ms.
