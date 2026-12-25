@@ -22,3 +22,7 @@ infra/tfplan
 !artifacts/drift/
 !artifacts/drift/*.html
 !artifacts/drift/*.json
+
+# Environment secrets
+.env
+**/.env
