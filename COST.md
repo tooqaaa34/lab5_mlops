@@ -78,3 +78,53 @@ No fixed price is assumed in this comparison. Before deployment, estimate costs 
 https://azure.microsoft.com/pricing/calculator/
 
 This comparison is architectural and qualitative; it is not a live Azure price quote.
+
+## 7. LLM Deployment Benchmark - Option B (Local)
+
+The LLM was packaged into a Docker image and published to GitHub Container Registry (GHCR).
+
+### Deployment Details
+
+| Item | Value |
+|---|---|
+| Model | qwen2.5:3b |
+| Runtime | Ollama |
+| Container platform | Docker |
+| Image | ghcr.io/tooqaaa34/lab5_mlops-llm:2fd826f |
+| CPU limit | 2 vCPU |
+| Memory limit | 4 GiB |
+| Local endpoint | http://localhost:8003 |
+| Deployment option | Option B - Local laptop |
+
+### Benchmark Results
+
+The model was warmed up before measuring generation performance.
+
+| Metric | Result |
+|---|---|
+| Generation speed | 11.894 tokens/second |
+| Benchmark status | Successful |
+| Execution environment | Local Docker container |
+| CPU limit | 2 vCPU |
+| Memory limit | 4 GiB |
+
+### Cost Comparison: Local vs Cloud-Sized Deployment
+
+The local deployment uses the same CPU and memory limits as the cloud-sized configuration specified in the lab.
+
+| Item | Local laptop | Cloud-sized reference |
+|---|---|---|
+| CPU | 2 vCPU | 2 vCPU |
+| Memory | 4 GiB | 4 GiB |
+| Hosting cost | No cloud hosting charge | Depends on cloud provider and uptime |
+| Actual cloud deployment | Not used | Not deployed |
+| Benchmark | 11.894 tokens/sec | Not measured |
+
+### Cost Notes
+
+- The local deployment does not incur Azure compute charges.
+- Docker image storage and network usage may still consume local resources.
+- A cloud cost estimate requires selecting a specific Azure service, region, pricing tier, and operating hours.
+- No actual cloud cost or cloud benchmark is claimed because Option B was used.
+- The local benchmark provides a baseline for comparison with a future cloud deployment.
+
