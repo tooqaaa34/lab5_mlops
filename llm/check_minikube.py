@@ -1,7 +1,7 @@
-﻿import shutil
+﻿import re
+import shutil
 import subprocess
 import sys
-import re
 
 REQUIRED_MEMORY_MB = 4096
 REQUIRED_CPUS = 2
